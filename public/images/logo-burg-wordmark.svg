@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
   <title id="title">Lubricentro Burg</title>
-  <desc id="desc">Logotipo tipográfico pesado e inclinado en tonos azules: LUBRICENTRO sobre BURG.</desc>
-  <g fill="#C6D8EB" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" letter-spacing="4">
-    <text x="615" y="125" font-size="88" textLength="920" lengthAdjust="spacingAndGlyphs" transform="matrix(1 0 -0.12 1 15 0)">LUBRICENTRO</text>
-  </g>
-  <text x="645" y="372" fill="#8DB9E6" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="300" font-weight="900" letter-spacing="-5" textLength="990" lengthAdjust="spacingAndGlyphs" transform="matrix(1 0 -0.12 1 45 0)">BURG</text>
+  <desc id="desc">Logotipo tipográfico en tonos azules: LUBRICENTRO sobre BURG.</desc>
+  <text x="600" y="126" fill="#C6D8EB" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="76" font-weight="900" letter-spacing="12">LUBRICENTRO</text>
+  <text x="600" y="365" fill="#8DB9E6" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="286" font-weight="900" letter-spacing="1">BURG</text>
 </svg>
