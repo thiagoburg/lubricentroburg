@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="10" fill="#171918"/><path d="M24 6c-4 7-11 15-11 22a11 11 0 0 0 22 0c0-7-7-15-11-22Z" stroke="#e0b28d" stroke-width="1.7"/><path d="M18 28c.7 3.3 2.7 5.1 6 5.5" stroke="#e0b28d" stroke-width="1.7" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title">
+  <title id="title">Lubricentro Burg</title>
+  <rect width="1200" height="420" fill="#f4f3ef"/>
+  <g fill="#111111" text-anchor="middle">
+    <text x="600" y="126" font-family="Arial Black, Arial, sans-serif" font-size="76" font-weight="900" letter-spacing="12">LUBRICENTRO</text>
+    <text x="600" y="365" font-family="Arial Black, Arial, sans-serif" font-size="286" font-weight="900" letter-spacing="1">BURG</text>
+  </g>
+</svg>
