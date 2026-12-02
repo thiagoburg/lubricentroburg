@@ -39,7 +39,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   <body>
     <a class="skip" href="#contenido">Ir al contenido</a>
     <header class="header" id="inicio"><div class="wrap nav-wrap">
-      <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-wordmark" src="/images/logo-burg-wordmark.svg" alt="Lubricentro Burg" /></a>
+      <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo-lb.png" alt="" aria-hidden="true" /><img class="brand-wordmark" src="/images/logo-burg-wordmark.svg" alt="Lubricentro Burg" /></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
       <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav>
     </div></header>
@@ -49,7 +49,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
       <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><div><span class="kicker"><i></i> LEANDRO N. ALEM, MISIONES</span><h2>Visitanos</h2></div><p>Te esperamos en Almirante Brown 471. Consultanos por WhatsApp si necesitás ayuda para llegar.</p></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>NUESTROS HORARIOS DE ATENCIÓN</b><span><i></i> LUNES A VIERNES</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>LEANDRO N. ALEM · MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section>
       <section class="contact"><div class="wrap contact-inner"><div><span class="kicker"><i></i> LUBRICENTRO BURG</span><h2>¿En qué podemos <em>ayudarte?</em></h2><p>Escribinos y consultanos por el servicio o los productos que estás buscando.</p></div><a class="btn btn-light" href={whatsapp} target="_blank" rel="noreferrer"><span>◔</span> Hablar por WhatsApp <b>↗</b></a></div></section>
     </main>
-    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-wordmark" src="/images/logo-burg-wordmark.svg" alt="Lubricentro Burg" /></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><a class="footer-contact" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></div><div class="footer-bottom"><div class="wrap"><span>© {new Date().getFullYear()} Lubricentro Burg · Almirante Brown 471, Leandro N. Alem</span><a href="#inicio">Volver al inicio ↑</a></div></div></footer>
+    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo-lb.png" alt="" aria-hidden="true" /><img class="brand-wordmark" src="/images/logo-burg-wordmark.svg" alt="Lubricentro Burg" /></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><a class="footer-contact" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></div><div class="footer-bottom"><div class="wrap"><span>© {new Date().getFullYear()} Lubricentro Burg · Almirante Brown 471, Leandro N. Alem</span><a href="#inicio">Volver al inicio ↑</a></div></div></footer>
   </body>
 </html>
 <script is:inline>
@@ -129,4 +129,10 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   .brand-wordmark{display:block;width:220px;height:auto;max-height:76px;object-fit:contain}
   @media(max-width:680px){.brand-wordmark{width:166px;max-height:58px}}
   @media(max-width:390px){.brand-wordmark{width:150px;max-height:53px}}
+</style>
+<style is:global>
+  .brand-symbol{display:block;flex:none;width:82px;height:70px;object-fit:cover;object-position:center}
+  .brand-wordmark{width:176px;max-height:72px}
+  @media(max-width:680px){.brand{gap:5px}.brand-symbol{width:68px;height:64px}.brand-wordmark{width:152px;max-height:58px}}
+  @media(max-width:390px){.brand-symbol{width:62px;height:58px}.brand-wordmark{width:138px;max-height:52px}}
 </style>
