@@ -1,0 +1,29 @@
+# Lubricentro Burg
+
+Sitio institucional estático para Lubricentro Burg, en Leandro N. Alem, Misiones. Desarrollado con Astro y CSS nativo.
+
+## Desarrollo
+
+Requiere Node.js 22.12 o posterior y npm.
+
+```powershell
+npm install
+npm run dev
+```
+
+## Compilación y vista previa
+
+```powershell
+npm run build
+npm run preview
+```
+
+La compilación estática se genera en `dist/`.
+
+## Publicación
+
+Conectar el repositorio GitHub a Cloudflare Pages (plan Free), usando `npm run build` como comando de compilación y `dist` como directorio de salida. No se requieren variables secretas.
+
+## Imágenes
+
+Las fotografías locales son ilustrativas. Su procedencia y licencia están documentadas en [`IMAGE-SOURCES.md`](IMAGE-SOURCES.md); no representan el local, a sus clientes ni a trabajos reales del negocio.
