@@ -22,7 +22,7 @@ La compilación estática se genera en `dist/`.
 
 ## Publicación
 
-El sitio está publicado en [lubricentro-burg.pages.dev](https://lubricentro-burg.pages.dev) en Cloudflare Pages. El proyecto de Pages se creó desde Wrangler y la primera versión se desplegó desde `dist/`.
+El sitio está publicado en [lubricentroburg.pages.dev](https://lubricentroburg.pages.dev) en Cloudflare Pages. El proyecto de Pages se creó desde Wrangler y la primera versión se desplegó desde `dist/`.
 
 Para habilitar compilaciones automáticas en cada push, conectar el repositorio GitHub [`thiagoburg/lubricentro-burg`](https://github.com/thiagoburg/lubricentro-burg) desde **Cloudflare Pages → Settings → Builds & deployments → Connect to Git**. Usar `main` como rama de producción, `npm run build` como comando de compilación y `dist` como directorio de salida. No se requieren variables secretas.
 
