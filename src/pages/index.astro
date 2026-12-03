@@ -30,7 +30,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/images/hero-oil-change.webp" fetchpriority="high" />
-    <link rel="icon" type="image/svg+xml" href="/images/logo_LB.svg" />
+    <link rel="icon" type="image/svg+xml" href="/images/logo_final.svg" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'AutoRepair', name: 'Lubricentro Burg',
       url: 'https://lubricentroburg.pages.dev/', telephone: '+5493754475173', image: 'https://lubricentroburg.pages.dev/images/hero-oil-change.webp',
@@ -42,7 +42,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   <body>
     <a class="skip" href="#contenido">Ir al contenido</a>
     <header class="header" id="inicio"><div class="wrap nav-wrap">
-      <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_LB.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a>
+      <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
       <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav>
     </div></header>
@@ -51,7 +51,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
       <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Nuestros servicios</h2></div><div class="service-list">{services.map((service) => <article class="service-item"><img src={service.image} alt={service.alt} loading="lazy" /><div class="service-item-copy"><h3>{service.title}</h3><p>{service.text}</p></div></article>)}</div></div></section>
       <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><h2>Visitanos</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b><span><i></i> Lunes a viernes</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>Leandro N. Alem, Misiones</small><b>{address}</b></span><strong>↗</strong></a><div class="visit-contact"><a class="visit-phone" href={telephone}><small>Llamanos</small><b>{phoneDisplay}</b></a><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Escribinos por WhatsApp <span>↗</span></a></div><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="map-open-chip" href={mapUrl} target="_blank" rel="noreferrer"><span>⌖</span> Abrir en Maps <b>↗</b></a></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_LB.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><span class="footer-copyright">© {new Date().getFullYear()} Lubricentro Burg · Leandro N. Alem, Misiones</span></div></footer>
+    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><span class="footer-copyright">© {new Date().getFullYear()} Lubricentro Burg · Leandro N. Alem, Misiones</span></div></footer>
   </body>
 </html>
 <script is:inline>
