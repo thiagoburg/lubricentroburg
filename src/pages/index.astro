@@ -3,8 +3,8 @@ const whatsapp = 'https://wa.me/5493754475173';
 const telephone = 'tel:+543754475173';
 const phoneDisplay = '03754 15-47-5173';
 const businessDescription = 'En Lubricentro Burg ofrecemos service completo para vehículos y una amplia variedad de aceites, filtros, lubricantes, grasas, aditivos y productos de limpieza. Contamos con más de 20 años de experiencia en Leandro N. Alem, Misiones.';
-const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6045676,-55.3288772,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8850bf9c9c505:0xb911cd6873913dce!8m2!3d-27.6045676!4d-55.3288772!16s%2Fg%2F11_0hvs88w?entry=ttu';
-const mapEmbed = 'https://maps.google.com/maps?q=-27.6045676%2C-55.3288772&z=17&output=embed';
+const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6042298,-55.3317353,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8850bf9c9c505:0xb911cd6873913dce!8m2!3d-27.6042346!4d-55.3291604!16s%2Fg%2F11_0hvs88w?entry=ttu';
+const mapEmbed = 'https://maps.google.com/maps?q=-27.6042346%2C-55.3291604&z=17&output=embed';
 const address = 'Almirante Brown 471';
 const services = [
   { title: 'Service completo', text: 'Mano de obra para autos, camionetas y otros vehículos.', image: '/images/detail-mantenimiento.webp', alt: 'Mano enguantada trabajando en el motor de un vehículo' },
@@ -49,7 +49,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Tu vehículo merece<br /><em>el mejor cuidado.</em></h1><p>{businessDescription}</p></div></section>
       <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Nuestros servicios</h2></div><div class="service-list">{services.map((service) => <article class="service-item"><img src={service.image} alt={service.alt} loading="lazy" /><div class="service-item-copy"><h3>{service.title}</h3><p>{service.text}</p></div></article>)}</div></div></section>
-      <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><div><span class="kicker"><i></i> LEANDRO N. ALEM, MISIONES</span><h2>Visitanos</h2></div><p>Te esperamos en Almirante Brown 471. Consultanos por WhatsApp si necesitás ayuda para llegar.</p></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>NUESTROS HORARIOS DE ATENCIÓN</b><span><i></i> LUNES A VIERNES</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>LEANDRO N. ALEM · MISIONES</small><b>{address}</b></span><strong>↗</strong></a><div class="visit-contact"><a class="visit-phone" href={telephone}><small>LLAMANOS</small><b>{phoneDisplay}</b></a><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Escribinos por WhatsApp <span>↗</span></a></div><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section>
+      <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><h2>Visitanos</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b><span><i></i> Lunes a viernes</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>Leandro N. Alem, Misiones</small><b>{address}</b></span><strong>↗</strong></a><div class="visit-contact"><a class="visit-phone" href={telephone}><small>Llamanos</small><b>{phoneDisplay}</b></a><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Escribinos por WhatsApp <span>↗</span></a></div><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="map-open-chip" href={mapUrl} target="_blank" rel="noreferrer"><span>⌖</span> Abrir en Maps <b>↗</b></a></div></div></div></section>
     </main>
     <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_LB.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><span class="footer-copyright">© {new Date().getFullYear()} Lubricentro Burg · Leandro N. Alem, Misiones</span></div></footer>
   </body>
@@ -201,4 +201,44 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   .footer-copyright{color:#aebed0;font-size:9px;text-align:right}
   @media(max-width:680px){.visit-contact{gap:9px;padding:12px 0}.visit-phone b{font-size:13px}.visit-whatsapp{padding:9px 10px;font-size:8px}.footer-main{min-height:0;display:grid;grid-template-columns:1fr;justify-items:center;gap:13px;padding:18px 0 16px}.footer-main>.brand{grid-column:auto}.footer-main .brand-symbol{width:43px}.footer-nav{grid-column:auto;grid-row:auto;gap:20px}.footer-nav a{font-size:9px}.footer-copyright{font-size:8px;text-align:center}}
   @media(max-width:360px){.visit-contact{align-items:flex-start;flex-direction:column}.visit-whatsapp{align-self:stretch;justify-content:center}}
+</style>
+<style is:global>
+  .nav-wrap{height:88px}
+  .brand-name{font-size:17px}
+  .nav{gap:33px}
+  .nav>a:not(.nav-cta){font-size:13px}
+  .nav-cta{font-size:12px}
+  .hero-content>p{max-width:760px;font-size:clamp(16px,1.45vw,19px);line-height:1.85}
+  .service-item-copy h3{font-size:21px}
+  .service-item-copy p{font-size:14px;line-height:1.7}
+  .local{padding:104px 0 86px}
+  .local-head{display:block;margin-bottom:42px;text-align:center}
+  .local-head h2{margin:0;font-size:clamp(54px,6vw,70px)}
+  .visit-grid{min-height:min(60vh,560px);gap:22px}
+  .hours-card{padding:28px 30px 0}
+  .hours-heading{min-height:56px;align-items:center;color:#f1f6fb;font-size:14px;letter-spacing:0}
+  .hours-heading>span{font-size:11px;letter-spacing:.04em}
+  .hours-row{min-height:68px;font-size:14px}
+  .hours-row>b{font-size:17px}
+  .hours-row.closed>b{font-size:14px}
+  .address{min-height:84px}
+  .address small{font-size:10px;letter-spacing:.06em}
+  .address b{font-size:21px}
+  .visit-contact{padding:17px 0}
+  .visit-phone small{font-size:9px}
+  .visit-phone b{font-size:17px}
+  .visit-whatsapp{padding:12px 14px;font-size:11px}
+  .map-link{padding:15px 0 17px;font-size:12px}
+  .map-frame{position:relative;min-height:100%;overflow:hidden}
+  .map-open-chip{position:absolute;z-index:2;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 14px;background:#010d1e;border:1px solid #5d86af;box-shadow:0 5px 18px rgba(0,0,0,.3);color:#f1f6fb;font-size:11px;font-weight:700;transition:background .2s,transform .2s}
+  .map-open-chip>span{color:#9bc5ee;font-size:17px}
+  .map-open-chip>b{color:#9bc5ee;font-size:13px}
+  .map-open-chip:hover{transform:translateY(-2px);background:#172b43}
+  .footer-main .brand-name{font-size:15px}
+  .footer-nav a{font-size:12px}
+  .footer-copyright{font-size:11px}
+  @media(max-width:940px){.service-item-copy h3{font-size:18px}.service-item-copy p{font-size:12px}.local{padding:98px 0 72px}.hours-card{padding:24px 23px 0}.visit-grid{gap:16px}.address b{font-size:19px}}
+  @media(max-width:680px){.nav-wrap{height:78px}.brand-name{font-size:15px}.hero-content>p{max-width:540px;font-size:15px;line-height:1.75}.service-item-copy h3{font-size:14px}.service-item-copy p{font-size:11px;line-height:1.55}.local{min-height:100dvh;padding:97px 0 52px}.local-head{margin-bottom:26px}.local-head h2{font-size:clamp(45px,12vw,58px)}.visit-grid{min-height:0;gap:15px}.hours-card{padding:20px 18px 0}.hours-heading{min-height:49px;font-size:13px}.hours-heading>span{font-size:9px}.hours-row{min-height:56px;font-size:12px}.hours-row>b{font-size:15px}.hours-row.closed>b{font-size:12px}.address{min-height:72px}.address small{font-size:9px}.address b{font-size:19px}.visit-contact{padding:14px 0}.visit-phone small{font-size:8px}.visit-phone b{font-size:15px}.visit-whatsapp{padding:10px 11px;font-size:9px}.map-link{padding:12px 0 15px;font-size:10px}.map-frame,.map-frame iframe{min-height:300px;height:300px}.map-open-chip{left:10px;bottom:10px;min-height:40px;padding-inline:11px;font-size:10px}.footer-main .brand-name{font-size:15px}.footer-nav a{font-size:11px}.footer-copyright{font-size:9px}}
+  @media(max-width:390px){.brand-name{font-size:14px}.hero-content>p{font-size:14px}.service-item-copy h3{font-size:13px}.service-item-copy p{font-size:10px}.hours-card{padding:18px 15px 0}.hours-heading{font-size:12px}.hours-heading>span{font-size:8px}.hours-row{font-size:11px}.hours-row>b{font-size:14px}.address small{font-size:8px}.address b{font-size:17px}.visit-phone b{font-size:14px}.footer-nav{gap:17px}.footer-nav a{font-size:10px}.footer-copyright{font-size:8px}}
+  @media(prefers-reduced-motion:reduce){.visit-whatsapp,.map-open-chip{transition:none!important}}
 </style>
