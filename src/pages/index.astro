@@ -4,11 +4,14 @@ const businessDescription = 'En Lubricentro Burg ofrecemos service completo para
 const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6042298,-55.3317353,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8850bf9c9c505:0xb911cd6873913dce!8m2!3d-27.6042346!4d-55.3291604!16s%2Fg%2F11_0hvs88w?entry=ttu';
 const mapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.6524684099472!2d-55.331743123765214!3d-27.60430222245629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f8850bf9c9c505%3A0xb911cd6873913dce!2sLubricentro%20Burg!5e0!3m2!1sen!2sar!4v1796310338595!5m2!1sen!2sar';
 const address = 'Almirante Brown 471';
-const service = { title: 'Service completo', text: 'Realizamos el cambio de aceite y filtros, revisamos los fluidos y hacemos engrase cuando el vehículo lo requiere. También podemos incorporar aditivos según las necesidades del vehículo.', image: '/images/detail-mantenimiento.webp', alt: 'Mano enguantada trabajando en el motor de un vehículo' };
+const service = { title: 'Service completo', text: 'Incluye la mano de obra para cambiar el aceite y los filtros, revisar los niveles de líquido de frenos, refrigerante y líquido limpiaparabrisas, y realizar el engrase cuando corresponde. También hacemos el recambio del matafuego y de las escobillas limpiaparabrisas.', image: '/images/detail-mantenimiento.webp', alt: 'Mano enguantada trabajando en el motor de un vehículo' };
 const products = [
-  { title: 'Aceites y filtros', text: 'Para autos, camionetas y otros vehículos.' },
-  { title: 'Lubricantes, grasas y aditivos', text: 'Variedad de productos para distintas necesidades.' },
-  { title: 'Productos de limpieza', text: 'Opciones para el vehículo y el hogar.' },
+  { title: 'Aceites y lubricantes', text: 'Opciones para distintos motores y necesidades.', image: '/images/product-lubricants.jpg', alt: 'Aceite vertiéndose en el motor de un vehículo' },
+  { title: 'Filtros', text: 'Filtros para autos, camionetas y otros vehículos.', image: '/images/service-aceites-filtros.jpg', alt: 'Filtro de aire automotor sostenido entre las manos' },
+  { title: 'Grasas y aditivos', text: 'Productos complementarios para el cuidado del vehículo.', image: '/images/detalle-motor.webp', alt: 'Mecánico trabajando con herramientas en un motor' },
+  { title: 'Escobillas limpiaparabrisas', text: 'Repuestos para una buena visibilidad en el camino.', image: '/images/product-wipers.jpg', alt: 'Persona reemplazando la escobilla de un vehículo' },
+  { title: 'Matafuegos', text: 'Elementos de seguridad para llevar en el vehículo.', image: '/images/product-extinguisher.jpg', alt: 'Matafuego sujeto en el interior de un vehículo' },
+  { title: 'Productos de limpieza', text: 'Alternativas para el vehículo y también para el hogar.', image: '/images/service-limpieza.jpg', alt: 'Esponja y pulverizador de limpieza sobre una superficie clara' },
 ];
 const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 ---
@@ -39,17 +42,17 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   </head>
   <body>
     <a class="skip" href="#contenido">Ir al contenido</a>
-    <header class="header" id="inicio"><div class="wrap nav-wrap">
+    <header class="header"><div class="wrap nav-wrap">
       <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
-      <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Encontranos</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav>
+      <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#oferta">Oferta</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav>
     </div></header>
     <main id="contenido">
-      <section class="hero" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Tu vehículo merece<br /><em>el mejor cuidado.</em></h1><p>{businessDescription}</p></div></section>
-      <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Servicios</h2></div><div class="service-groups"><article class="service-feature"><div class="service-feature-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div class="service-feature-copy"><span class="group-label">MANO DE OBRA</span><h3>{service.title}</h3><p>{service.text}</p></div></article><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><span>EN EL LOCAL</span><h3 id="products-title">Venta de productos</h3><p>Encontrá una variedad para tu vehículo y para el hogar.</p></div><div class="products-list">{products.map((product, index) => <article class="product-row"><span class="product-number">0{index + 1}</span><div><h4>{product.title}</h4><p>{product.text}</p></div></article>)}</div></section></div></div></section>
-      <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><h2>Encontranos</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span><small>LEANDRO N. ALEM, MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Ver ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
+      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Tu vehículo merece<br /><em>el mejor cuidado.</em></h1><p>{businessDescription}</p></div></section>
+      <section class="service-section offer-section" id="oferta"><div class="wrap"><div class="section-head service-head"><h2>Nuestra oferta</h2></div><div class="offer-group"><div class="offer-group-heading"><h3>Nuestros servicios</h3></div><article class="service-feature"><div class="service-feature-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div class="service-feature-copy"><span class="group-label">MANO DE OBRA</span><h4>{service.title}</h4><p>{service.text}</p></div></article></div><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><h3 id="products-title">Nuestros productos</h3></div><div class="products-list">{products.map((product) => <article class="product-row"><img src={product.image} alt={product.alt} loading="lazy" /><div class="product-copy"><h4>{product.title}</h4><p>{product.text}</p></div></article>)}</div></section></div></section>
+      <section class="local" id="informacion"><div class="wrap"><div class="section-head local-head"><h2>Nuestra información</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span><small>LEANDRO N. ALEM, MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Contacto por WhatsApp <span>↗</span></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Ver ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Encontranos</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span>Hecho por <a href="https://evune.studio/" target="_blank" rel="noreferrer">Evune Studio</a></span></div></div></footer>
+    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#oferta">Oferta</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span>Hecho por <a href="https://evune.studio/" target="_blank" rel="noreferrer">Evune Studio</a></span></div></div></footer>
   </body>
 </html>
 <script is:inline>
@@ -62,7 +65,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   window.addEventListener('scroll', () => { if (toggle?.getAttribute('aria-expanded') === 'true') closeMenu(); }, { passive: true });
 </script>
 <script is:inline>
-  const motionTargets = document.querySelectorAll('.hero-content, .section-head, .service-feature, .products-panel, .visit-grid > *, .footer-main');
+  const motionTargets = document.querySelectorAll('.hero-content, .section-head, .service-feature, .products-panel, .product-row, .visit-grid > *, .footer-main');
   document.documentElement.classList.add('motion-ready');
   motionTargets.forEach((element, index) => {
     element.classList.add('motion-target');
@@ -332,4 +335,51 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     .footer-bottom-inner{min-height:auto;align-items:flex-start;flex-direction:column;gap:8px;padding-block:13px;font-size:12px!important;line-height:1.45}
   }
   @media(max-width:390px){.footer-main .brand-symbol{width:49px}.footer-main .brand-name{font-size:12px}.header .nav{padding-inline:19px}}
+
+  /* Offer: a clear service feature followed by an image-led product catalog. */
+  .offer-section{display:block;min-height:0;scroll-margin-top:89px;padding:118px 0 100px}
+  .offer-section>.wrap{width:min(1160px,calc(100% - 64px))}
+  .offer-section .service-head{margin-bottom:44px}
+  .offer-section .service-head h2{font-size:clamp(48px,5.4vw,68px)}
+  .offer-group{margin-bottom:64px}
+  .offer-group-heading{margin-bottom:20px}
+  .offer-group-heading h3{margin:0;color:#dce8f5;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
+  .offer-section .service-feature{grid-template-columns:.92fr 1.08fr;min-height:390px}
+  .offer-section .service-feature-copy h4{margin:15px 0 13px;color:#f1f6fb;font-size:clamp(30px,3.3vw,43px);line-height:1.12;letter-spacing:-.04em}
+  .offer-section .service-feature-copy p{max-width:570px;font-size:clamp(15px,1.3vw,17px);line-height:1.75}
+  .offer-section .products-panel{display:block;min-height:0;padding:0;background:transparent;border:0;box-shadow:none}
+  .offer-section .products-heading{margin:0 0 22px}
+  .offer-section .products-heading h3{margin:0;color:#dce8f5;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
+  .offer-section .products-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+  .offer-section .products-list .product-row{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:0;overflow:hidden;background:#14243a;border:1px solid #2e4866;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .offer-section .products-list .product-row:hover{transform:translateY(-4px);border-color:#527397;box-shadow:0 16px 34px #0004}
+  .offer-section .product-row>img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:saturate(.83);transition:filter .3s,transform .5s}
+  .offer-section .product-row:hover>img{filter:saturate(1);transform:scale(1.035)}
+  .offer-section .product-copy{padding:18px 19px 20px}
+  .offer-section .product-copy h4{margin:0 0 7px;color:#f1f6fb;font-size:18px;line-height:1.35;letter-spacing:-.02em}
+  .offer-section .product-copy p{margin:0;color:#bacbde;font-size:13px;line-height:1.6}
+  .hours-card .visit-whatsapp{align-self:flex-start;margin:14px 0 0;font-size:12px}
+  @media(max-width:940px){.offer-section>.wrap{width:calc(100% - 48px)}.offer-section .products-list{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-section .service-feature{min-height:360px;grid-template-columns:.85fr 1.15fr}.offer-section .service-feature-copy{padding:25px}}
+  @media(max-width:680px){
+    .offer-section{min-height:0;scroll-margin-top:79px;padding:105px 0 64px}
+    .offer-section>.wrap{width:calc(100% - 38px)}
+    .offer-section .service-head{margin-bottom:34px}
+    .offer-section .service-head h2{font-size:clamp(42px,10vw,54px)}
+    .offer-group{margin-bottom:43px}
+    .offer-group-heading{margin-bottom:15px}
+    .offer-group-heading h3,.offer-section .products-heading h3{font-size:25px}
+    .offer-section .service-feature{grid-template-columns:1fr;min-height:0}
+    .offer-section .service-feature-image{height:auto;aspect-ratio:4/3}
+    .offer-section .service-feature-copy{padding:22px}
+    .offer-section .service-feature-copy h4{margin:11px 0 9px;font-size:30px}
+    .offer-section .service-feature-copy p{font-size:14px;line-height:1.7}
+    .offer-section .products-list{grid-template-columns:1fr;gap:11px}
+    .offer-section .products-list .product-row{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:0}
+    .offer-section .product-row>img{width:116px;height:116px;aspect-ratio:1/1}
+    .offer-section .product-copy{padding:14px 15px}
+    .offer-section .product-copy h4{font-size:16px}
+    .offer-section .product-copy p{font-size:12px}
+    .local-head h2{font-size:clamp(30px,8.5vw,42px);letter-spacing:-.04em}
+  }
+  @media(max-width:390px){.offer-section>.wrap{width:calc(100% - 30px)}.offer-section .products-list .product-row{grid-template-columns:100px minmax(0,1fr)}.offer-section .product-row>img{width:100px;height:100px}.offer-section .product-copy{padding:12px}.offer-section .product-copy h4{font-size:15px}.offer-section .product-copy p{font-size:11px}}
 </style>
