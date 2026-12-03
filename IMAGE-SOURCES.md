@@ -8,6 +8,6 @@ Las fotografías son ilustrativas; no muestran el local ni trabajos realizados p
 | `public/images/detail-mantenimiento.webp` | Fatih Erden | [A Mechanic Opening the Oil Filler Cap of a Car Engine](https://www.pexels.com/photo/a-mechanic-opening-the-oil-filler-cap-of-a-car-engine-10490621/) |
 | `public/images/detalle-motor.webp` | Sergei Starostin | [Mechanic Working on Engine in a Workshop](https://www.pexels.com/photo/mechanic-working-on-engine-in-a-workshop-29181490/) |
 | `public/images/service-aceites-filtros.jpg` | cottonbro studio | [A Person Holding a New Cabin Filter](https://www.pexels.com/photo/a-person-holding-a-new-cabin-filter-7541975/) |
-| `public/images/service-limpieza.jpg` | Polina Tankilevitch | [Spray Bottle Beside a Bottle of Cleaning Product](https://www.pexels.com/photo/spray-bottle-beside-a-bottle-of-cleaning-product-4440523/) |
+| `public/images/service-limpieza.jpg` | Jonathan Borba | [Minimalist Cleaning Supplies on Grey Background](https://www.pexels.com/photo/minimalist-cleaning-supplies-on-grey-background-28576626/) |
 
 Licencia: [Pexels License](https://www.pexels.com/license/).
