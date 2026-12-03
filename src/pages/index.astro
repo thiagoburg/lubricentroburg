@@ -5,9 +5,10 @@ const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6045676,
 const mapEmbed = 'https://maps.google.com/maps?q=-27.6045676%2C-55.3288772&z=17&output=embed';
 const address = 'Almirante Brown 471';
 const services = [
-  { no: '02', title: 'Aceites y filtros', text: 'Variedad de opciones para autos, camionetas y otros vehículos.' },
-  { no: '03', title: 'Lubricantes, grasas y aditivos', text: 'Distintos productos para las necesidades de cada vehículo.' },
-  { no: '04', title: 'Limpieza para vehículos y el hogar', text: 'Productos de limpieza para ambos usos.' },
+  { title: 'Service completo', text: 'Mano de obra para autos, camionetas y otros vehículos.', image: '/images/detail-mantenimiento.webp', alt: 'Mano enguantada trabajando en el motor de un vehículo' },
+  { title: 'Aceites y filtros', text: 'Opciones para distintos vehículos y necesidades.', image: '/images/service-aceites-filtros.jpg', alt: 'Filtro de aire automotor sostenido por un mecánico' },
+  { title: 'Lubricantes, grasas y aditivos', text: 'Productos para el cuidado y funcionamiento de tu vehículo.', image: '/images/detalle-motor.webp', alt: 'Mecánico trabajando en el motor de un vehículo' },
+  { title: 'Limpieza para vehículos y el hogar', text: 'Productos de limpieza para ambos usos.', image: '/images/service-limpieza.jpg', alt: 'Botellas de productos de limpieza sin etiquetas visibles' },
 ];
 const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 ---
@@ -45,7 +46,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     </div></header>
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Tu vehículo merece<br /><em>el mejor cuidado.</em></h1><p>{businessDescription}</p></div></section>
-      <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><div><span class="kicker"><i></i> LUBRICENTRO BURG</span><h2>Nuestros servicios</h2></div><p>Mano de obra para el service completo y productos para vehículos y el hogar.</p></div><div class="service-showcase"><article class="service-spotlight"><img src="/images/detail-mantenimiento.webp" alt="" loading="lazy" aria-hidden="true" /><div class="service-spotlight-copy"><span class="feature-label"><i></i> SERVICE COMPLETO · MANO DE OBRA</span><h3>Tu vehículo,<br /><em>en buenas manos.</em></h3><p>Service completo para autos, camionetas y otros vehículos. El servicio comprende la mano de obra.</p><a href={whatsapp} target="_blank" rel="noreferrer">Consultar por WhatsApp <b>↗</b></a></div></article><div class="products-panel"><div class="products-heading"><span>PRODUCTOS PARA CADA NECESIDAD</span><h3>También vendemos</h3></div><div class="product-list">{services.map((service) => <article class="product-row"><span class="product-number">{service.no}</span><div><h4>{service.title}</h4><p>{service.text}</p></div><span class="product-arrow" aria-hidden="true">↗</span></article>)}</div><a class="products-contact" href={whatsapp} target="_blank" rel="noreferrer">Consultar disponibilidad <span>↗</span></a></div></div></div></section>
+      <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Nuestros servicios</h2></div><div class="service-list">{services.map((service) => <article class="service-item"><img src={service.image} alt={service.alt} loading="lazy" /><div class="service-item-copy"><h3>{service.title}</h3><p>{service.text}</p></div></article>)}</div></div></section>
       <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><div><span class="kicker"><i></i> LEANDRO N. ALEM, MISIONES</span><h2>Visitanos</h2></div><p>Te esperamos en Almirante Brown 471. Consultanos por WhatsApp si necesitás ayuda para llegar.</p></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>NUESTROS HORARIOS DE ATENCIÓN</b><span><i></i> LUNES A VIERNES</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>LEANDRO N. ALEM · MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section>
       <section class="contact"><div class="wrap contact-inner"><div><span class="kicker"><i></i> LUBRICENTRO BURG</span><h2>¿En qué podemos <em>ayudarte?</em></h2><p>Escribinos y consultanos por el servicio o los productos que estás buscando.</p></div><a class="btn btn-light" href={whatsapp} target="_blank" rel="noreferrer"><span>◔</span> Hablar por WhatsApp <b>↗</b></a></div></section>
     </main>
@@ -131,4 +132,18 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   .brand-name{color:#f1f6fb;font:800 15px/1 'Manrope','Segoe UI',sans-serif;letter-spacing:-.045em;white-space:nowrap}
   @media(max-width:680px){.brand{gap:9px}.brand-symbol{width:55px}.brand-name{font-size:13px}}
   @media(max-width:390px){.brand-symbol{width:49px}.brand-name{font-size:12px}}
+</style>
+<style is:global>
+  .service-section{display:flex;align-items:center;min-height:100svh;scroll-margin-top:82px;padding:104px 0 46px;background:radial-gradient(ellipse at 90% 12%,rgba(71,123,181,.12),transparent 34%),linear-gradient(145deg,#0b1727,#0d1a2b 56%,#0a1523)}
+  .service-head{display:block;margin:0 0 22px}
+  .service-head h2{margin:0;font-size:clamp(40px,5vw,58px)}
+  .service-list{display:grid;gap:9px}
+  .service-item{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:22px;min-height:112px;padding:10px 17px 10px 10px;background:rgba(20,36,58,.72);border:1px solid #2a405b;transition:background .2s,border-color .2s}
+  .service-item:hover{background:#172b43;border-color:#456484}
+  .service-item>img{width:160px;height:90px;aspect-ratio:16/9;object-fit:cover;object-position:center;border:1px solid rgba(228,239,251,.12)}
+  .service-item-copy h3{margin:0 0 6px;color:#f1f6fb;font-size:17px;line-height:1.3;letter-spacing:-.02em}
+  .service-item-copy p{margin:0;color:#b8c7d8;font-size:11px;line-height:1.6}
+  @media(max-width:940px){.service-section{padding:100px 0 42px}.service-item{grid-template-columns:142px minmax(0,1fr);gap:17px}.service-item>img{width:142px;height:82px}}
+  @media(max-width:680px){.service-section{min-height:100svh;min-height:100dvh;scroll-margin-top:72px;padding:92px 0 36px}.service-head{margin-bottom:17px}.service-head h2{font-size:clamp(36px,9vw,45px)}.service-list{gap:8px}.service-item{grid-template-columns:94px minmax(0,1fr);gap:13px;min-height:86px;padding:8px}.service-item>img{width:94px;height:68px;aspect-ratio:4/3}.service-item-copy h3{margin-bottom:4px;font-size:13px}.service-item-copy p{font-size:9px;line-height:1.5}}
+  @media(max-width:390px){.service-item{grid-template-columns:82px minmax(0,1fr);gap:10px}.service-item>img{width:82px;height:64px}.service-item-copy h3{font-size:12px}.service-item-copy p{font-size:8px}}
 </style>
