@@ -49,15 +49,18 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
       <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Servicios</h2></div><div class="service-groups"><article class="service-feature"><div class="service-feature-image"><img src={service.image} alt={service.alt} loading="lazy" /></div><div class="service-feature-copy"><span class="group-label">MANO DE OBRA</span><h3>{service.title}</h3><p>{service.text}</p></div></article><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><span>EN EL LOCAL</span><h3 id="products-title">Venta de productos</h3><p>Encontrá una variedad para tu vehículo y para el hogar.</p></div><div class="products-list">{products.map((product, index) => <article class="product-row"><span class="product-number">0{index + 1}</span><div><h4>{product.title}</h4><p>{product.text}</p></div></article>)}</div></section></div></div></section>
       <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><h2>Encontranos</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span><small>LEANDRO N. ALEM, MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Ver ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Encontranos</a><a class="footer-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span>Hecho por <a href="https://evune.studio/" target="_blank" rel="noreferrer">Evune Studio</a></span></div></div></footer>
+    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="footer-nav" aria-label="Abrir menú"><span></span><span></span></button><nav id="footer-nav" class="nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Encontranos</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span>Hecho por <a href="https://evune.studio/" target="_blank" rel="noreferrer">Evune Studio</a></span></div></div></footer>
   </body>
 </html>
 <script is:inline>
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('#site-nav');
-  toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); nav?.classList.toggle('is-open', open); });
-  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Abrir menú'); nav.classList.remove('is-open'); }));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', 'Abrir menú'); nav?.classList.remove('is-open'); } });
+  const menuToggles = document.querySelectorAll('.menu-toggle');
+  menuToggles.forEach((toggle) => {
+    const nav = document.getElementById(toggle.getAttribute('aria-controls'));
+    const closeMenu = () => { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Abrir menú'); nav?.classList.remove('is-open'); };
+    toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); nav?.classList.toggle('is-open', open); });
+    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+  });
 </script>
 <script is:inline>
   const motionTargets = document.querySelectorAll('.hero-content, .section-head, .service-feature, .products-panel, .visit-grid > *, .footer-main');
@@ -304,4 +307,31 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   @media(max-width:680px){.nav-wrap{height:78px}.brand-name{font-size:15px}.hero-content>p{max-width:540px;font-size:15px;line-height:1.75}.service-item-copy h3{font-size:14px}.service-item-copy p{font-size:11px;line-height:1.55}.local{min-height:100dvh;padding:97px 0 52px}.local-head{margin-bottom:26px}.local-head h2{font-size:clamp(45px,12vw,58px)}.visit-grid{min-height:0;gap:15px}.hours-card{padding:20px 18px 0}.hours-heading{min-height:49px;font-size:13px}.hours-heading>span{font-size:9px}.hours-row{min-height:56px;font-size:12px}.hours-row>b{font-size:15px}.hours-row.closed>b{font-size:12px}.address{min-height:72px}.address small{font-size:9px}.address b{font-size:19px}.visit-contact{padding:14px 0}.visit-phone small{font-size:8px}.visit-phone b{font-size:15px}.visit-whatsapp{padding:10px 11px;font-size:9px}.map-link{padding:12px 0 15px;font-size:10px}.map-frame,.map-frame iframe{min-height:300px;height:300px}.map-open-chip{left:10px;bottom:10px;min-height:40px;padding-inline:11px;font-size:10px}.footer-main .brand-name{font-size:15px}.footer-nav a{font-size:11px}.footer-copyright{font-size:9px}}
   @media(max-width:390px){.brand-name{font-size:14px}.hero-content>p{font-size:14px}.service-item-copy h3{font-size:13px}.service-item-copy p{font-size:10px}.hours-card{padding:18px 15px 0}.hours-heading{font-size:12px}.hours-heading>span{font-size:8px}.hours-row{font-size:11px}.hours-row>b{font-size:14px}.address small{font-size:8px}.address b{font-size:17px}.visit-phone b{font-size:14px}.footer-nav{gap:17px}.footer-nav a{font-size:10px}.footer-copyright{font-size:8px}}
   @media(prefers-reduced-motion:reduce){.visit-whatsapp,.map-open-chip{transition:none!important}}
+</style>
+<style is:global>
+  /* Header and footer masthead share the same dimensions and visual rules. */
+  .footer{position:relative}
+  .footer-main{height:89px;min-height:89px;padding:0;display:flex;align-items:center;justify-content:space-between;gap:0;border-bottom:1px solid rgb(230 240 250 / 12%);box-sizing:border-box}
+  .footer-main>.brand{gap:12px;transform:none}
+  .footer-main .brand-symbol{display:block;flex:none;width:64px;height:auto;object-fit:contain}
+  .footer-main .brand-name{color:#f1f6fb;font:800 17px/1 'Manrope','Segoe UI',sans-serif;letter-spacing:-.045em;white-space:nowrap}
+  .footer-main .nav{display:flex;align-items:center;gap:33px}
+  .footer-main .nav>a:not(.nav-cta){padding:0;border:0;color:#f1f6fb;font-size:13px;font-weight:600}
+  .footer-main .nav-cta{height:42px;margin:0;padding:0 16px;display:flex;align-items:center;gap:10px;background:#477bb5;border:1px solid #73a1d0;font-size:12px;font-weight:700}
+  .footer-main .menu-toggle{display:none}
+  @media(max-width:680px){
+    .footer-main{height:79px;min-height:79px;padding:0;gap:0}
+    .footer-main>.brand{gap:9px}
+    .footer-main .brand-symbol{width:55px}
+    .footer-main .brand-name{font-size:13px}
+    .footer-main .menu-toggle{width:40px;height:40px;display:flex;flex:none;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid rgb(232 242 252 / 35%);background:rgb(12 24 39 / 32%)}
+    .footer-main .menu-toggle span{width:17px;height:1px;background:var(--ivory);transition:transform .2s}
+    .footer-main .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+    .footer-main .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+    .footer-main .nav{position:absolute;top:71px;left:19px;right:19px;display:none;align-items:stretch;gap:0;padding:7px 14px 15px;background:rgba(15,28,45,.98);border:1px solid rgb(226 238 251 / 15%);box-shadow:0 16px 26px #0005}
+    .footer-main .nav.is-open{display:flex;flex-direction:column}
+    .footer-main .nav>a:not(.nav-cta){padding:13px 2px;border-bottom:1px solid var(--line);font-size:12px}
+    .footer-main .nav-cta{height:37px;justify-content:center;margin-top:12px;padding:0 10px;gap:6px;font-size:9px}
+  }
+  @media(max-width:390px){.footer-main .brand-symbol{width:49px}.footer-main .brand-name{font-size:12px}}
 </style>
