@@ -22,10 +22,22 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101b2b" />
     <meta name="description" content={businessDescription} />
+    <link rel="canonical" href="https://lubricentroburg.pages.dev/" />
+    <meta property="og:site_name" content="Lubricentro Burg" />
     <meta property="og:title" content="Lubricentro Burg" />
     <meta property="og:description" content={businessDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/hero-oil-change.webp" />
+    <meta property="og:url" content="https://lubricentroburg.pages.dev/" />
+    <meta property="og:image" content="https://lubricentroburg.pages.dev/images/logo-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1536" />
+    <meta property="og:image:alt" content="Logotipo oficial de Lubricentro Burg" />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lubricentro Burg" />
+    <meta name="twitter:description" content={businessDescription} />
+    <meta name="twitter:image" content="https://lubricentroburg.pages.dev/images/logo-social.png" />
     <title>Lubricentro Burg</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +46,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <link rel="icon" type="image/svg+xml" href="/images/logo_final.svg" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'AutoRepair', name: 'Lubricentro Burg',
-      url: 'https://lubricentroburg.pages.dev/', telephone: '+5493754475173', image: 'https://lubricentroburg.pages.dev/images/hero-oil-change.webp',
+      url: 'https://lubricentroburg.pages.dev/', telephone: '+5493754475173', image: 'https://lubricentroburg.pages.dev/images/logo-social.png',
       description: businessDescription,
       address: { '@type': 'PostalAddress', streetAddress: address, addressLocality: 'Leandro N. Alem', addressRegion: 'Misiones', addressCountry: 'AR' },
       openingHoursSpecification: week.flatMap(day => [{ '@type':'OpeningHoursSpecification',dayOfWeek:`https://schema.org/${day}`,opens:'07:00',closes:'12:00' },{ '@type':'OpeningHoursSpecification',dayOfWeek:`https://schema.org/${day}`,opens:'14:30',closes:'18:30' }]),
