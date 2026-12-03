@@ -65,7 +65,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   window.addEventListener('scroll', () => { if (toggle?.getAttribute('aria-expanded') === 'true') closeMenu(); }, { passive: true });
 </script>
 <script is:inline>
-  const motionTargets = document.querySelectorAll('.hero-content, .section-head, .service-feature, .products-panel, .product-row, .visit-grid > *, .footer-main');
+  const motionTargets = document.querySelectorAll('.hero-content, .section-head, .offer-group-heading, .products-heading, .service-feature, .products-panel, .product-row, .visit-grid > *, .footer-main');
   document.documentElement.classList.add('motion-ready');
   motionTargets.forEach((element, index) => {
     element.classList.add('motion-target');
@@ -360,7 +360,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   .offer-section .product-copy h4{margin:0 0 7px;color:#f1f6fb;font-size:18px;line-height:1.35;letter-spacing:-.02em}
   .offer-section .product-copy p{margin:0;color:#bacbde;font-size:13px;line-height:1.6}
   .local .local-head{text-align:left}
-  .hours-card .visit-whatsapp{align-self:center;justify-content:center;width:min(100%,360px);min-height:48px;margin:20px auto 24px;font-size:13px}
+  .hours-card .visit-whatsapp{align-self:stretch;justify-content:center;width:100%;min-height:48px;margin:auto 0 24px;font-size:13px}
   .service-feature:hover .service-feature-image img{transform:none}
   .service-item:hover{transform:none;background:rgba(20,36,58,.72);border-color:#2a405b;box-shadow:none}
   .service-item:hover>img{transform:none;filter:saturate(.82)}
