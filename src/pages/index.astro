@@ -1,5 +1,7 @@
 ---
 const whatsapp = 'https://wa.me/5493754475173';
+const telephone = 'tel:+543754475173';
+const phoneDisplay = '03754 15-47-5173';
 const businessDescription = 'En Lubricentro Burg ofrecemos service completo para vehículos y una amplia variedad de aceites, filtros, lubricantes, grasas, aditivos y productos de limpieza. Contamos con más de 20 años de experiencia en Leandro N. Alem, Misiones.';
 const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6045676,-55.3288772,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8850bf9c9c505:0xb911cd6873913dce!8m2!3d-27.6045676!4d-55.3288772!16s%2Fg%2F11_0hvs88w?entry=ttu';
 const mapEmbed = 'https://maps.google.com/maps?q=-27.6045676%2C-55.3288772&z=17&output=embed';
@@ -47,10 +49,9 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Tu vehículo merece<br /><em>el mejor cuidado.</em></h1><p>{businessDescription}</p></div></section>
       <section class="service-section" id="servicios"><div class="wrap"><div class="section-head service-head"><h2>Nuestros servicios</h2></div><div class="service-list">{services.map((service) => <article class="service-item"><img src={service.image} alt={service.alt} loading="lazy" /><div class="service-item-copy"><h3>{service.title}</h3><p>{service.text}</p></div></article>)}</div></div></section>
-      <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><div><span class="kicker"><i></i> LEANDRO N. ALEM, MISIONES</span><h2>Visitanos</h2></div><p>Te esperamos en Almirante Brown 471. Consultanos por WhatsApp si necesitás ayuda para llegar.</p></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>NUESTROS HORARIOS DE ATENCIÓN</b><span><i></i> LUNES A VIERNES</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>LEANDRO N. ALEM · MISIONES</small><b>{address}</b></span><strong>↗</strong></a><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section>
-      <section class="contact"><div class="wrap contact-inner"><div><span class="kicker"><i></i> LUBRICENTRO BURG</span><h2>¿En qué podemos <em>ayudarte?</em></h2><p>Escribinos y consultanos por el servicio o los productos que estás buscando.</p></div><a class="btn btn-light" href={whatsapp} target="_blank" rel="noreferrer"><span>◔</span> Hablar por WhatsApp <b>↗</b></a></div></section>
+      <section class="local" id="visitanos"><div class="wrap"><div class="section-head local-head"><div><span class="kicker"><i></i> LEANDRO N. ALEM, MISIONES</span><h2>Visitanos</h2></div><p>Te esperamos en Almirante Brown 471. Consultanos por WhatsApp si necesitás ayuda para llegar.</p></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>NUESTROS HORARIOS DE ATENCIÓN</b><span><i></i> LUNES A VIERNES</span></div><div class="hours-row"><span>Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="address" href={mapUrl} target="_blank" rel="noreferrer"><span class="pin">⌖</span><span><small>LEANDRO N. ALEM · MISIONES</small><b>{address}</b></span><strong>↗</strong></a><div class="visit-contact"><a class="visit-phone" href={telephone}><small>LLAMANOS</small><b>{phoneDisplay}</b></a><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Escribinos por WhatsApp <span>↗</span></a></div><a class="map-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir ubicación en Google Maps ↗</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_LB.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><a class="footer-contact" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp <b>↗</b></a></div><div class="footer-bottom"><div class="wrap"><span>© {new Date().getFullYear()} Lubricentro Burg · Almirante Brown 471, Leandro N. Alem</span><a href="#inicio">Volver al inicio ↑</a></div></div></footer>
+    <footer class="footer"><div class="wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_LB.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#visitanos">Visitanos</a></nav><span class="footer-copyright">© {new Date().getFullYear()} Lubricentro Burg · Leandro N. Alem, Misiones</span></div></footer>
   </body>
 </html>
 <script is:inline>
@@ -182,4 +183,22 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   @media(max-width:680px){.service-section{min-height:100svh;min-height:100dvh;scroll-margin-top:72px;padding:92px 0 36px}.service-head{margin-bottom:17px}.service-head h2{font-size:clamp(36px,9vw,45px)}.service-list{gap:9px}.service-item{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:8px}.service-item>img{width:100%;height:auto;aspect-ratio:1/1}.service-item-copy{padding:11px 3px 4px}.service-item-copy h3{margin-bottom:5px;font-size:13px}.service-item-copy p{font-size:9px;line-height:1.55}}
   @media(max-width:390px){.service-item{padding:7px}.service-item-copy{padding:9px 2px 3px}.service-item-copy h3{font-size:12px}.service-item-copy p{font-size:8px}}
   @media(prefers-reduced-motion:reduce){.header,.hero:before,.hero-scroll span{animation:none!important}.motion-ready .motion-target{opacity:1!important;transform:none!important;transition:none!important}.service-item,.service-item>img,.brand-symbol,.nav-cta,.footer-contact,.btn{transition:none!important}}
+</style>
+<style is:global>
+  .visit-contact{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid #344b66}
+  .visit-phone{display:grid;gap:5px}
+  .visit-phone small{color:#a9c8e8;font-size:7px;font-weight:800;letter-spacing:.13em}
+  .visit-phone b{color:#f1f6fb;font-size:14px;letter-spacing:.01em}
+  .visit-whatsapp{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;background:#1e3957;border:1px solid #3d5b7b;color:#dce9f6;font-size:9px;font-weight:700;transition:background .25s,border-color .25s,transform .25s}
+  .visit-whatsapp span{color:#9bc5ee;font-size:13px}
+  .visit-whatsapp:hover{transform:translateY(-2px);background:#29496d;border-color:#5c80a6}
+  .footer-main{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:12px}
+  .footer-main>.brand{gap:9px;transform:none}
+  .footer-main .brand-symbol{width:47px}
+  .footer-main .brand-name{font-size:12px}
+  .footer-nav{display:flex;align-items:center;gap:25px}
+  .footer-nav a{color:#c3d5e8;font-size:10px}
+  .footer-copyright{color:#aebed0;font-size:9px;text-align:right}
+  @media(max-width:680px){.visit-contact{gap:9px;padding:12px 0}.visit-phone b{font-size:13px}.visit-whatsapp{padding:9px 10px;font-size:8px}.footer-main{min-height:0;display:grid;grid-template-columns:1fr;justify-items:center;gap:13px;padding:18px 0 16px}.footer-main>.brand{grid-column:auto}.footer-main .brand-symbol{width:43px}.footer-nav{grid-column:auto;grid-row:auto;gap:20px}.footer-nav a{font-size:9px}.footer-copyright{font-size:8px;text-align:center}}
+  @media(max-width:360px){.visit-contact{align-items:flex-start;flex-direction:column}.visit-whatsapp{align-self:stretch;justify-content:center}}
 </style>
