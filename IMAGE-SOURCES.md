@@ -1,6 +1,6 @@
 # Procedencia de imágenes
 
-Las fotografías son ilustrativas; no muestran el local ni trabajos realizados por Lubricentro Burg. Se descargaron al sitio desde Pexels para que carguen desde el propio proyecto. Pexels permite su uso gratuito bajo su licencia. Se seleccionaron imágenes sin marcas de productos reconocibles.
+Las fotografías son ilustrativas; no muestran el local ni su inventario real. Se descargaron al sitio desde Pexels para que carguen desde el propio proyecto. Pexels permite su uso gratuito bajo su licencia. Se seleccionaron imágenes sin marcas de productos reconocibles.
 
 | Archivo | Autor | Página de origen |
 | --- | --- | --- |
@@ -12,5 +12,8 @@ Las fotografías son ilustrativas; no muestran el local ni trabajos realizados p
 | `public/images/product-lubricants.jpg` | Daniel Andraski | Cropped from [Pouring Oil to Engine](https://www.pexels.com/photo/pouring-oil-to-engine-13065690/) to focus on the oil stream and avoid product labels. |
 | `public/images/product-wipers.jpg` | Sergey Meshkov | [Person Fixing the Car Wiper](https://www.pexels.com/photo/person-fixing-a-car-wiper-8478202/) |
 | `public/images/product-extinguisher.jpg` | Erik Mclean | [Close-up of a Mounted Red Fire Extinguisher in Vehicle](https://www.pexels.com/photo/close-up-of-a-mounted-red-fire-extinguisher-in-vehicle-33295836/) |
+
+| `public/images/catalogo-automotor.jpg` | Mathias Reding | [Bottles and Containers on Shop Shelves](https://www.pexels.com/photo/bottles-and-containers-on-shop-shelves-9381058/) |
+| `public/images/productos-cuidado.jpg` | Hasan Gulec | [Plastic Bottles with Car Care Products](https://www.pexels.com/photo/plastic-bottles-with-car-care-products-11139243/) |
 
 Licencia: [Pexels License](https://www.pexels.com/license/).
