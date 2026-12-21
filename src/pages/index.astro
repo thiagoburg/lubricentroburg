@@ -63,7 +63,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
       <section class="service-section offer-section" id="productos"><div class="wrap"><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><h2 id="products-title">Nuestros productos</h2></div><div class="products-list">{products.map((product) => <article class="product-row"><img src={product.image} alt={product.alt} loading="lazy" /><div class="product-copy"><h4>{product.title}</h4></div></article>)}</div></section></div></section>
       <section class="local" id="informacion"><div class="wrap"><div class="section-head local-head"><h2>Nuestra información</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Contacto por WhatsApp</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span aria-hidden="true"></span></div></div></footer>
+    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span></div></div></footer>
   </body>
 </html>
 <script is:inline>
@@ -448,4 +448,18 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 </style><style is:global>
   .footer-bottom .footer-bottom-inner{justify-content:flex-end;align-items:center;text-align:right}
   @media(max-width:680px){.footer-bottom .footer-bottom-inner{align-items:flex-end}}
+</style>
+
+<style is:global>
+  .footer .footer-bottom .footer-bottom-inner{
+    display:flex!important;
+    flex-direction:row!important;
+    justify-content:flex-end!important;
+    align-items:center!important;
+    text-align:right!important;
+  }
+  .footer .footer-bottom .footer-bottom-inner > span{
+    margin-left:auto;
+    text-align:right;
+  }
 </style>
