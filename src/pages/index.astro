@@ -2,7 +2,7 @@
 const whatsapp = 'https://wa.me/5493754475173';
 const businessDescription = 'En Lubricentro Burg ofrecemos una amplia variedad de aceites y lubricantes, filtros, grasas y aditivos, escobillas limpiaparabrisas, matafuegos y productos de limpieza. Contamos con más de 20 años de experiencia en Leandro N. Alem, Misiones.';
 const mapUrl = 'https://www.google.com/maps/place/Lubricentro+Burg/@-27.6042298,-55.3317353,17z/data=!3m1!4b1!4m6!3m5!1s0x94f8850bf9c9c505:0xb911cd6873913dce!8m2!3d-27.6042346!4d-55.3291604!16s%2Fg%2F11_0hvs88w?entry=ttu';
-const mapEmbed = 'https://maps.google.com/maps?q=Lubricentro%20Burg%2C%20Almirante%20Brown%20471%2C%20Leandro%20N.%20Alem%2C%20Misiones&ll=-27.6042346,-55.3291604&z=17&output=embed';
+const mapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.6524684099472!2d-55.331743123765214!3d-27.60430222245629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f8850bf9c9c505%3A0xb911cd6873913dce!2sLubricentro%20Burg!5e0!3m2!1sen!2sar!4v1796310338595!5m2!1sen!2sar';
 const address = 'Almirante Brown 471';
 const products = [
   { title: 'Aceites y lubricantes', image: '/images/catalogo-automotor.jpg', alt: 'Productos automotores en una estantería' },
@@ -42,7 +42,6 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="preload" as="image" href="/images/catalogo-automotor.jpg" fetchpriority="high" />
-    <link rel="stylesheet" href="/leaflet/leaflet.css" />
     <link rel="icon" type="image/svg+xml" href="/images/logo_final.svg" />
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Store', name: 'Lubricentro Burg',
@@ -62,7 +61,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <main id="contenido">
       <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Productos para<br /><em>tu vehículo.</em></h1><p>{businessDescription}</p></div></section>
       <section class="service-section offer-section" id="productos"><div class="wrap"><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><h2 id="products-title">Nuestros productos</h2></div><div class="products-list">{products.map((product) => <article class="product-row"><img src={product.image} alt={product.alt} loading="lazy" /><div class="product-copy"><h4>{product.title}</h4></div></article>)}</div></section></div></section>
-      <section class="local" id="informacion"><div class="wrap"><div class="section-head local-head"><h2>Nuestra información</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Contacto por WhatsApp</a></div><div class="map-frame"><div id="location-map" class="location-map" role="region" aria-label="Mapa de ubicación de Lubricentro Burg"></div><a class="map-google-link" href={mapUrl} target="_blank" rel="noreferrer">Abrir en Google Maps ↗</a></div></div></div></section>
+      <section class="local" id="informacion"><div class="wrap"><div class="section-head local-head"><h2>Nuestra información</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Contacto por WhatsApp</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="display:block;width:100%;height:100%;border:0;" allowfullscreen="" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
     </main>
     <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><div class="footer-bottom-inner" style="display:grid!important;place-items:center!important;justify-content:center!important;align-content:center!important;width:100%!important;margin:0!important;text-align:center!important;"><span style="margin:0!important;text-align:center!important;">© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span></div></div></footer>
   </body>
@@ -480,30 +479,4 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     .visit-grid > .map-frame{height:300px!important;min-height:300px!important}
   }
   .footer .footer-bottom .footer-bottom-inner{min-height:56px}
-</style>
-<script is:inline src="/leaflet/leaflet.js"></script>
-<script is:inline>
-  const locationMap = document.getElementById('location-map');
-  if (locationMap && window.L) {
-    const map = L.map(locationMap, { scrollWheelZoom: false }).setView([-27.6042346, -55.3291604], 17);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    const pin = L.divIcon({ className: 'burg-map-pin', html: '<span></span>', iconSize: [26, 34], iconAnchor: [13, 34] });
-    L.marker([-27.6042346, -55.3291604], { icon: pin, title: 'Lubricentro Burg' })
-      .addTo(map).bindPopup('Lubricentro Burg<br>Almirante Brown 471');
-    const resizeMap = () => map.invalidateSize({ pan: false });
-    if ('ResizeObserver' in window) new ResizeObserver(resizeMap).observe(locationMap);
-    window.addEventListener('load', resizeMap, { once: true });
-  }
-</script>
-<style is:global>
-  .visit-grid > .map-frame{position:relative!important;min-width:0!important;min-height:400px!important;height:auto!important;overflow:hidden!important;isolation:isolate}
-  .map-frame .location-map{position:absolute;inset:0;width:100%;height:100%;background:#dce5e9;z-index:0}
-  .map-frame .map-google-link{position:absolute;top:12px;right:12px;z-index:500;padding:9px 12px;background:#fff;color:#17314b;font:700 12px/1.3 var(--sans);box-shadow:0 2px 8px #0003}
-  .map-frame .leaflet-container img{max-width:none!important;max-height:none!important}
-  .map-frame .leaflet-control-attribution a{color:#24577b}
-  .burg-map-pin span{display:block;width:24px;height:24px;background:#397cba;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 5px #0006}
-  @media(max-width:680px){.visit-grid > .map-frame{height:300px!important;min-height:300px!important}}
 </style>
