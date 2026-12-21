@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lubricentroburg.pages.dev/sitemap.xml
