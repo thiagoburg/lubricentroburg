@@ -56,14 +56,14 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
     <header class="header"><div class="wrap nav-wrap">
       <a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span><span></span></button>
-      <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#oferta">Oferta</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav>
+      <nav id="site-nav" class="nav" aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav>
     </div></header>
     <main id="contenido">
       <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-content"><h1 id="hero-title">Productos para<br /><em>tu vehículo.</em></h1><p>{businessDescription}</p></div></section>
-      <section class="service-section offer-section" id="oferta"><div class="wrap"><div class="section-head service-head"><h2>Nuestra oferta</h2></div><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><h3 id="products-title">Nuestros productos</h3></div><div class="products-list">{products.map((product) => <article class="product-row"><img src={product.image} alt={product.alt} loading="lazy" /><div class="product-copy"><h4>{product.title}</h4></div></article>)}</div></section></div></section>
+      <section class="service-section offer-section" id="productos"><div class="wrap"><section class="products-panel" aria-labelledby="products-title"><div class="products-heading"><h2 id="products-title">Nuestros productos</h2></div><div class="products-list">{products.map((product) => <article class="product-row"><img src={product.image} alt={product.alt} loading="lazy" /><div class="product-copy"><h4>{product.title}</h4></div></article>)}</div></section></div></section>
       <section class="local" id="informacion"><div class="wrap"><div class="section-head local-head"><h2>Nuestra información</h2></div><div class="visit-grid"><div class="hours-card"><div class="hours-heading"><b>Horarios de atención</b></div><div class="hours-row"><span>Lunes a viernes · Mañana</span><b>07:00 <i>—</i> 12:00</b></div><div class="hours-row"><span>Lunes a viernes · Tarde</span><b>14:30 <i>—</i> 18:30</b></div><div class="hours-row closed"><span>Sábados y domingos</span><b>Cerrado</b></div><a class="visit-whatsapp" href={whatsapp} target="_blank" rel="noreferrer">Contacto por WhatsApp</a></div><div class="map-frame"><iframe title="Ubicación de Lubricentro Burg en Google Maps" src={mapEmbed} width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div></section>
     </main>
-    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#oferta">Oferta</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span aria-hidden="true"></span></div></div></footer>
+    <footer class="footer"><div class="wrap nav-wrap footer-main"><a class="brand" href="#inicio" aria-label="Lubricentro Burg, inicio"><img class="brand-symbol" src="/images/logo_final.svg" alt="" aria-hidden="true" /><span class="brand-name">Lubricentro Burg</span></a><nav class="nav footer-nav" aria-label="Navegación del pie"><a href="#inicio">Inicio</a><a href="#productos">Productos</a><a href="#informacion">Información</a><a class="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></nav></div><div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2026 Lubricentro Burg · Leandro N. Alem, Misiones</span><span aria-hidden="true"></span></div></div></footer>
   </body>
 </html>
 <script is:inline>
@@ -76,7 +76,7 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
   window.addEventListener('scroll', () => { if (toggle?.getAttribute('aria-expanded') === 'true') closeMenu(); }, { passive: true });
 </script>
 <script is:inline>
-  const motionTargets = document.querySelectorAll('.hero-content, .section-head, .offer-group-heading, .products-heading, .service-feature, .products-panel, .product-row, .visit-grid > *, .footer-main');
+  const motionTargets = document.querySelectorAll('.hero-content, .products-heading, .product-row, .local-head, .hours-card, .map-frame');
   document.documentElement.classList.add('motion-ready');
   motionTargets.forEach((element, index) => {
     element.classList.add('motion-target');
@@ -403,4 +403,46 @@ const week = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
 
 <style is:global>
   .hero{background-position:center 47%;background-size:cover}
+</style>
+
+<style is:global>
+  /* Shared visual rhythm for the product catalog and information section */
+  .header,.footer,.footer-main,.footer-bottom,.header *, .footer *{animation:none!important}
+  .header .motion-target,.footer .motion-target{opacity:1!important;transform:none!important}
+  .hero{background-position:center 45%}
+  .hero:before{animation:none;background:linear-gradient(90deg,rgba(4,15,29,.86),rgba(7,20,36,.46) 55%,rgba(4,15,29,.66)),linear-gradient(0deg,#091321aa,transparent 65%)}
+  .hero-content{max-width:1000px;width:100%;text-align:left}
+  .hero h1{font-size:clamp(48px,7.4vw,100px);max-width:900px;letter-spacing:-.06em}
+  .hero-content>p{margin:0;max-width:650px;font-size:clamp(16px,1.5vw,21px);line-height:1.7}
+  .hero{padding-inline:max(32px,calc((100vw - 1160px)/2));text-align:left}
+  .offer-section{padding:clamp(76px,9vw,140px) 0;background:radial-gradient(ellipse at 100% 0%,#1b3048 0%,transparent 42%),#0b1726}
+  .offer-section .products-heading{margin:0 0 38px;padding-bottom:22px;border-bottom:1px solid #304760}
+  .offer-section .products-heading h2,.local-head h2{margin:0;font:700 clamp(42px,5.8vw,76px)/1.06 var(--sans);letter-spacing:-.055em;color:var(--ivory)}
+  .offer-section .products-list{gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offer-section .products-list .product-row{border:0;background:#14243a;box-shadow:none}
+  .offer-section .product-row>img{aspect-ratio:1/1;filter:none;transition:none}
+  .offer-section .product-row:hover>img{filter:none;transform:none}
+  .offer-section .product-copy{padding:20px 22px 23px;border-top:2px solid #74a9e7}
+  .offer-section .product-copy h4{margin:0;font-size:clamp(17px,1.6vw,23px)}
+  .local{background:linear-gradient(125deg,#172b43,#0b1726 72%);padding:clamp(76px,9vw,140px) 0}
+  .local .local-head{margin:0 0 38px;text-align:left}
+  .hours-card{background:#14243a;border:1px solid #35516e;box-shadow:none}
+  .map-frame{box-shadow:none}
+  .motion-ready .motion-target{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.25,1);transition-delay:var(--motion-delay,0ms);transform:translateY(26px)}
+  .motion-ready .motion-target.is-visible{opacity:1;transform:translateY(0)}
+  @media(max-width:680px){
+    .hero{padding-inline:22px;text-align:left}
+    .hero h1{font-size:clamp(42px,11vw,62px)}
+    .hero-content>p{font-size:16px}
+    .offer-section{padding:90px 0 65px}
+    .offer-section .products-heading,.local .local-head{margin-bottom:24px}
+    .offer-section .products-heading h2,.local-head h2{font-size:clamp(35px,9vw,48px)}
+    .offer-section .products-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .offer-section .products-list .product-row{display:flex;flex-direction:column;align-items:stretch}
+    .offer-section .product-row>img{width:100%;height:auto;aspect-ratio:1/1}
+    .offer-section .product-copy{padding:12px 10px 15px}
+    .offer-section .product-copy h4{font-size:15px}
+    .local{padding:80px 0 52px}
+  }
+  @media(prefers-reduced-motion:reduce){.motion-ready .motion-target{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
